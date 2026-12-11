@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physiology Alumni Email</title>
+<style>
+/* VOICE: the department's own weekly-update voice, warm and tidy, now speaking to alumni
+   IDEA: the student newsletter itself, the same 600px email laid on a desk, editable in place
+   PICTURE: the email column is the picture; Tweaks slides in beside it like an editor's tray
+   COLOUR and TYPE: Arizona red #AB0520, link #8B0015, heading blue #1E5288, navy footer #001C48; Calibri stack
+   LAYOUT: one centred email column; the Tweaks tray docks right, and on phones it becomes a bottom sheet */
+:root{color-scheme:light dark;--desk:light-dark(#e9edf0,#14181d);--chrome:light-dark(#ffffff,#1d232a);--cink:light-dark(#1d232a,#e6eaee);--cline:light-dark(#d5dbe0,#333c46);--cmut:light-dark(#5b6670,#9aa5af);
+--red:#AB0520;--link:#8B0015;--head:#1E5288;--band:#E2E9EB;--card:#FAF6F2;--call:#E5EFF7;--callb:#C62840;--foot:#001C48;--rail:#F8F9FA;--txt:#212529;--fs:16px;--ff:calibri,'Segoe UI',Candara,Optima,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--cink);font:16px/1.5 var(--ff);overflow-x:clip}
+button,input,select,textarea{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{padding:28px 16px 120px;transition:padding-right .25s}
+body.tw .stage{padding-right:376px}
+.note{max-width:600px;margin:0 auto 12px;font-size:13px;color:var(--cmut);display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+#email{max-width:600px;margin:0 auto;background:#fff;color:var(--txt);font-family:var(--ff);font-size:var(--fs);line-height:1.5;box-shadow:0 1px 3px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.08)}
+#email .blk{font-size:var(--fs)}
+#email h1{color:var(--head);font-size:calc(var(--fs)*1.5);line-height:1.15;margin:10px 0;font-weight:700}
+#email h2{color:var(--head);font-size:calc(var(--fs)*1.25);line-height:1.15;margin:10px 0;font-weight:700}
+#email h3{color:#403635;font-size:calc(var(--fs)*1.125);line-height:1.15;margin:8px 0;font-weight:700}
+#email p{margin:10px 0}#email ul{margin:8px 0;padding-left:22px}
+#email a{color:var(--link);font-weight:700;text-decoration:underline}
+#email img{display:block;width:100%;height:auto;border:0}
+.topbar{background:var(--red);padding:0}
+.topbar img{width:270px!important;height:45px!important}
+.wm{color:#fff;font-weight:700;letter-spacing:.06em;font-size:17px;padding:12px 16px;display:none}
+.mast{background:var(--band);padding:20px 20px 10px}
+#email .deptlogo{width:318px;max-width:100%;height:auto}
+#email .deptlink{display:inline-block;margin-bottom:6px}
+.mast .unit{font-size:14px;color:#403635;font-weight:700;margin:0}
+.mast .dline{font-size:calc(var(--fs)*.875);font-style:italic;color:#403635;text-align:right;margin:0}
+.toc{padding:15px 20px 0}
+.toc a{display:block;font-size:calc(var(--fs)*1.2);line-height:1.5}
+.callwrap{padding:25px 10px}
+.callout{background:var(--call);border:6px dotted var(--callb);padding:15px 20px;text-align:center}
+.callout h2{font-style:italic}
+.btn{display:inline-block;border:1px solid var(--link);color:var(--link)!important;padding:10px 14px;text-decoration:none!important;text-transform:uppercase;font-family:Arial,Helvetica,sans-serif;font-size:calc(var(--fs)*.9375);font-weight:500!important;margin:6px 0}
+.cardsec{background:var(--card);margin:15px 0;padding:25px 30px}
+.rail{border-left:20px solid var(--rail);border-right:20px solid var(--rail)}
+.sechead{border-top:20px solid var(--rail);padding:10px 15px 0}
+.sechead h1{text-transform:uppercase}
+.item{display:grid;grid-template-columns:30% 1fr;gap:15px;padding:15px}
+.item.noimg{grid-template-columns:1fr}.item.noimg .pic{display:none}
+.item h2{margin-top:0}
+.dates{padding:0 15px 20px}
+.drow{display:grid;grid-template-columns:15% 1fr;gap:15px;margin-bottom:16px}
+.badge{background:var(--rail);text-align:center;line-height:1.1;padding:8px 0;align-self:start}
+.badge .dm{color:var(--head);font-size:calc(var(--fs)*.875);display:block}.badge .dd{font-size:calc(var(--fs)*1.125);display:block}
+.drow ul{margin:4px 0!important}
+.foot{background:var(--foot);color:#fff;text-align:center;font-size:calc(var(--fs)*.875);line-height:1.3;padding:10px 20px}
+#email .foot a{color:#fff}
+.foot .small{font-size:calc(var(--fs)*.6875)}
+.after{padding:16px;text-align:center;font-size:calc(var(--fs)*.875)}
+@media(max-width:480px){.item{grid-template-columns:1fr}.drow{grid-template-columns:64px 1fr}.cardsec{padding:20px}}
+/* hidden sections are dimmed while editing, removed from preview otherwise */
+#email [data-hidden]{display:none}
+body.tw #email [data-hidden]{display:block;opacity:.35;outline:2px dashed var(--cmut)}
+body.tw #email [contenteditable]{outline:1px dashed transparent;outline-offset:2px;border-radius:2px;cursor:text}
+body.tw #email [contenteditable]:hover{outline-color:#7aa3c9}
+body.tw #email [contenteditable]:focus{outline:2px solid #1E5288}
+body.tw #email img{cursor:pointer}
+#email .sel{outline:3px solid #f0a400!important;outline-offset:2px}
+</style>
+<main class="stage">
+  <div class="note"><span id="sampleNote">Sample alumni content. Open Tweaks to edit any text in place.</span><span id="saved"></span></div>
+
+  <div id="email">
+    <div class="topbar blk" data-name="University header bar">
+      <img data-url="https://image.comms.arizona.edu/lib/fe3b157175640478761c72/m/1/dc270ebd-316d-457c-8bfd-9e6054580b41.png" alt="THE UNIVERSITY OF ARIZONA" class="wmimg">
+      <div class="wm">THE UNIVERSITY OF ARIZONA</div>
+    </div>
+
+    <div class="mast blk" data-name="Masthead">
+      <a href="https://physiology.arizona.edu/alumni/overview" class="deptlink" title="Department of Physiology Alumni"><img class="deptlogo" data-url="https://image.comms.arizona.edu/lib/fe34117171640778701070/m/1/b81a1ac5-a660-4b16-99a9-d0f81b12b4ac.png" data-ph2="College of Medicine · Physiology logo (loads in email)" data-w="318" data-h="50" alt="College of Medicine Physiology Department Block A Logo"></a>
+      <h1>Alumni Update</h1>
+      <p class="dline">December 2026</p>
+    </div>
+
+    <div class="blk" data-name="Hero image">
+      <img data-ph="Hero photo · 600 × 300 · click to set" data-w="600" data-h="300" alt="Physiology alumni and students at a department event">
+    </div>
+
+    <div class="toc blk" data-name="In this email">
+      <h2>IN THIS EMAIL:</h2>
+      <div id="tocList"></div>
+    </div>
+
+    <div class="callwrap blk" data-name="Save the Date callout" data-toc="Save the Date" id="s-save">
+      <div class="callout">
+        <h2>Save the Date: Physiology Forward</h2>
+        <p>Join us in <b>April 2027</b> as we celebrate <b>30 years of the Department of Physiology</b> with an afternoon reunion for alumni, faculty, and students.</p>
+        <p>Friday afternoon, 3–6 PM · Tucson, Arizona<br>Hosted by Dr. Steve Wright</p>
+        <a class="btn" href="#">I'm interested</a>
+      </div>
+    </div>
+
+    <div class="cardsec blk" data-name="A note from the department" data-toc="A Note from the Department" id="s-note">
+      <h2>A Note from the Department</h2>
+      <p>Dear Physiology alumni,</p>
+      <p>Thirty years ago, the Department of Physiology welcomed its first students. Since then, thousands of you have gone on to careers in medicine, research, teaching, public health, and beyond. You are the best evidence of what this program does.</p>
+      <p>As we head into our anniversary year, we want to reconnect, hear where life has taken you, and invite you back to campus to celebrate.</p>
+      <p><i>With gratitude,<br>The Department of Physiology</i></p>
+    </div>
+
+    <div class="sechead rail blk" data-name="Get Involved heading" data-toc="Get Involved" id="s-inv"><h1>Get Involved</h1></div>
+    <div class="rail blk" data-name="Get Involved items">
+      <div class="item">
+        <div class="pic"><img data-ph="Photo" data-w="200" data-h="200" alt=""></div>
+        <div><h2>Mentor a Current Student</h2><p>Share an hour a month with a PSIO undergraduate who is exploring the path you took. Mentors are matched by career interest, and meetings can be virtual.</p><p><a href="#">Sign up to mentor</a></p></div>
+      </div>
+      <div class="item">
+        <div class="pic"><img data-ph="Photo" data-w="200" data-h="200" alt=""></div>
+        <div><h2>Speak to Our Students</h2><p>Our virtual speaker series brings alumni into the classroom to talk about careers, setbacks, and the choices that mattered. We would love to hear your story.</p><p><a href="#">Volunteer to speak</a></p></div>
+      </div>
+      <div class="item noimg">
+        <div class="pic"><img data-ph="Photo" data-w="200" data-h="200" alt=""></div>
+        <div><h2>Share Your News</h2><p>New job, residency match, graduate degree, or award? Tell us, and you may be featured in a future Alumni Spotlight.</p><p><a href="#">Share an update</a></p></div>
+      </div>
+    </div>
+
+    <div class="sechead rail blk" data-name="Alumni Spotlight heading" data-toc="Alumni Spotlight" id="s-spot"><h1>Alumni Spotlight</h1></div>
+    <div class="rail blk" data-name="Alumni Spotlight items">
+      <div class="item">
+        <div class="pic"><img data-ph="Portrait" data-w="200" data-h="240" alt=""></div>
+        <div><h3>Alumni Name, BS Physiology '14</h3><p>A short introduction: where they are now, what they do, and one line about how the Physiology program shaped their path.</p><p>"Add a favorite quote from the alum here, in their own words."</p><p><a href="#">Read the full story</a></p></div>
+      </div>
+    </div>
+
+    <div class="sechead rail blk" data-name="Department News heading" data-toc="Department News" id="s-news"><h1>Department News</h1></div>
+    <div class="rail blk" data-name="Department News items">
+      <div class="item noimg">
+        <div class="pic"><img data-ph="Photo" data-w="200" data-h="200" alt=""></div>
+        <div><h2>New Course: AI in Physiology and Medicine</h2><p>Students in PSIO 495A now explore how artificial intelligence is reshaping physiological research and clinical practice, and how to use it thoughtfully.</p></div>
+      </div>
+      <div class="item noimg">
+        <div class="pic"><img data-ph="Photo" data-w="200" data-h="200" alt=""></div>
+        <div><h2>Add a Department Story</h2><p>Use this space for faculty news, a research milestone, a student achievement, or a program update alumni would enjoy.</p><p><a href="#">Learn more</a></p></div>
+      </div>
+    </div>
+
+    <div class="rail blk" data-name="Important Dates" data-toc="Important Dates" id="s-dates" style="border-top:20px solid var(--rail)">
+      <div style="padding:10px 15px"><h2>IMPORTANT DATES</h2></div>
+      <div class="dates">
+        <div class="drow item-d"><div class="badge"><span class="dm">JAN</span><span class="dd">2027</span></div><ul><li>Spring 2027 semester begins</li></ul></div>
+        <div class="drow item-d"><div class="badge"><span class="dm">APR</span><span class="dd">2027</span></div><ul><li>Physiology Forward: 30th Anniversary Celebration (exact date to come)</li></ul></div>
+        <div class="drow item-d"><div class="badge"><span class="dm">MAY</span><span class="dd">2027</span></div><ul><li>Commencement: congratulate our newest alumni</li></ul></div>
+      </div>
+    </div>
+
+    <div class="cardsec blk" data-name="Stay Connected" data-toc="Stay Connected" id="s-conn">
+      <h2>Stay Connected</h2>
+      <p>Moved, changed jobs, or have a new email address? Keep your information up to date so you never miss an invitation.</p>
+      <a class="btn" href="#">Update your information</a>
+    </div>
+
+    <div class="foot blk" data-name="Footer">
+      <p>You are receiving this email as an alum of the <b>Department of Physiology</b> at the University of Arizona.</p>
+      <p><a href="#">Unsubscribe</a> &nbsp;·&nbsp; <a href="#">Manage Preferences</a> &nbsp;·&nbsp; <a href="#">Privacy Statement</a></p>
+      <p class="small">University of Arizona, 1200 E. University Blvd., Tucson, AZ 85721, US<br>© Copyright 2026 The University of Arizona. All rights reserved.</p>
+    </div>
+    <div class="after blk" data-name="Land Acknowledgment link"><p><a href="#">Land Acknowledgment</a></p></div>
+  </div>
+</main>
+
+<style>
+.twbtn{position:fixed;right:20px;bottom:20px;z-index:30;background:var(--foot);color:#fff;border:0;border-radius:24px;padding:12px 20px;min-height:44px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+body.tw .twbtn{right:376px}
+.twbtn:focus-visible,.tray button:focus-visible,.tray input:focus-visible,.tray select:focus-visible{outline:3px solid #f0a400;outline-offset:2px}
+.tray{position:fixed;top:0;right:0;bottom:0;width:356px;z-index:20;background:var(--chrome);color:var(--cink);border-left:1px solid var(--cline);overflow-y:auto;transform:translateX(100%);transition:transform .25s;padding:0 18px 90px}
+body.tw .tray{transform:none}
+.tray h2{font-size:20px;margin:18px 0 2px}
+.tray h3{font-size:14px;margin:20px 0 8px;color:var(--cmut);font-weight:700}
+.tray .hint{font-size:13px;color:var(--cmut);margin:0 0 8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;font-size:14px}
+.row input[type=color]{width:44px;height:32px;border:1px solid var(--cline);border-radius:6px;padding:2px;background:none}
+.row select,.fld{width:100%;padding:8px 10px;border:1px solid var(--cline);border-radius:6px;background:var(--desk);color:var(--cink);font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button,.secl button,.mini{border:1px solid var(--cline);background:var(--desk);color:var(--cink);border-radius:6px;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.acts .pri{background:#1E5288;color:#fff;border-color:#1E5288}
+.secl{list-style:none;padding:0;margin:0}
+.secl li{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--cline);font-size:14px}
+.secl li span{flex:1}
+.secl button{min-height:32px;padding:2px 8px}
+.selbox{background:var(--desk);border:1px solid var(--cline);border-radius:8px;padding:10px;font-size:14px}
+.selbox label{display:block;margin:6px 0 2px}
+.fbar{position:absolute;z-index:15;display:none;gap:4px;background:#1d232a;border-radius:6px;padding:3px}
+.fbar button{background:none;border:0;color:#fff;min-width:32px;height:30px;border-radius:4px;cursor:pointer;font-size:14px}
+.fbar button:hover{background:#3a4552}
+.fbar b{color:#9fb4c8;font-size:11px;font-weight:600;align-self:center;padding:0 6px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:var(--chrome);color:var(--cink);border-radius:10px;max-width:640px;width:100%;padding:20px;max-height:90vh;overflow:auto}
+.mbox textarea{width:100%;height:240px;font:12px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--cline);border-radius:6px;padding:8px;background:var(--desk);color:var(--cink)}
+@media(max-width:900px){body.tw .stage{padding-right:16px;padding-bottom:62vh}.tray{top:auto;width:100%;height:58vh;border-left:0;border-top:1px solid var(--cline);transform:translateY(100%)}body.tw .twbtn{right:20px;bottom:calc(58vh + 12px)}}
+</style>
+<button class="twbtn" id="twBtn" aria-expanded="false" aria-controls="tray">Tweaks</button>
+<div class="fbar" id="fbar"><b id="fbName"></b><button data-a="smaller" title="Smaller text in this section">A−</button><button data-a="bigger" title="Larger text in this section">A+</button><button data-a="up" title="Move up">↑</button><button data-a="down" title="Move down">↓</button><button data-a="dup" title="Duplicate">⧉</button><button data-a="del" title="Delete">✕</button></div>
+
+<aside class="tray" id="tray" aria-label="Tweaks">
+  <h2>Tweaks</h2>
+  <p class="hint">Click any text in the email to edit it. Hover a section or item to move, duplicate or delete it. Click an image or link to change it below.</p>
+  <div class="acts"><button id="undo">Undo</button><button class="pri" id="exp">Export email HTML</button><button id="rst">Reset</button></div>
+
+  <h3>This section</h3>
+  <div class="selbox" id="secbox"><span class="hint">Click into any section of the email to change its text size.</span></div>
+
+  <h3>This text box</h3>
+  <div class="selbox" id="txtbox"><span class="hint">Click into a paragraph, heading, list item or button to size it on its own.</span></div>
+
+  <h3>Selected element</h3>
+  <div class="selbox" id="selbox"><span class="hint">Nothing selected. Click a link, button or image in the email.</span></div>
+
+  <h3>Sections</h3>
+  <p class="hint">Checked sections appear in the email. "In this email" links update on their own.</p>
+  <ul class="secl" id="secl"></ul>
+
+  <h3>Colors</h3>
+  <div id="colors"></div>
+
+  <h3>Type</h3>
+  <div class="row"><label for="fs">Body size</label><select id="fs" style="width:140px"><option>15px</option><option selected>16px</option><option>17px</option><option>18px</option></select></div>
+  <div class="row"><label for="ff">Font</label><select id="ff" style="width:180px">
+    <option value="calibri,'Segoe UI',Candara,Optima,Arial,sans-serif">Calibri (newsletter)</option>
+    <option value="Arial,Helvetica,sans-serif">Arial</option>
+    <option value="Georgia,'Times New Roman',serif">Georgia</option>
+    <option value="Verdana,Geneva,sans-serif">Verdana</option></select></div>
+
+  <h3>Header</h3>
+  <div class="row"><label for="wmMode">University bar</label><select id="wmMode" style="width:180px"><option value="img">Logo image (URL)</option><option value="text">Text wordmark</option></select></div>
+  <p class="hint">Images from your newsletter's server load in the sent email but not in this preview, so the preview shows a stand-in.</p>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox" id="mbox"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const email=$('#email'),KEY='psio-alumni-email-v1';
+const DEFAULT_HTML=email.innerHTML;
+const COLS=[['--red','University bar'],['--head','Headings'],['--link','Links & buttons'],['--band','Masthead band'],['--card','Card sections'],['--call','Callout fill'],['--callb','Callout border'],['--rail','Side rails & date badges'],['--foot','Footer'],['--txt','Body text']];
+const root=document.documentElement,rs=getComputedStyle(root);
+const DEF_VARS={};COLS.forEach(([v])=>DEF_VARS[v]=rs.getPropertyValue(v).trim());
+DEF_VARS['--fs']='16px';DEF_VARS['--ff']=$('#ff').options[0].value;
+let vars={...DEF_VARS},wmMode='img',editing=false,sel=null,hoverEl=null,undoStack=[];
+
+const ph=(label,w,h)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="#dfe6ea"/><path d="M0 ${h*.78} L${w*.3} ${h*.5} L${w*.55} ${h*.72} L${w*.75} ${h*.55} L${w} ${h*.8} V${h} H0Z" fill="#c4d0d8"/><circle cx="${w*.76}" cy="${h*.28}" r="${Math.min(w,h)*.09}" fill="#f2c27a"/><text x="50%" y="${h*.5}" text-anchor="middle" font-family="Arial" font-size="${Math.max(12,Math.min(w,h)/14)}" fill="#1E5288">${label.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text></svg>`);
+
+function paintImages(){
+  $$('#email img').forEach(im=>{
+    const u=im.dataset.url||'',w=+im.dataset.w||600,h=+im.dataset.h||300;
+    if(im.classList.contains('wmimg')){
+      im.onerror=()=>{im.src=ph('UA logo · loads in email',270,45)};
+      im.src=u||ph('Set logo URL',270,45);return;
+    }
+    if(u.startsWith('data:')){im.onerror=null;im.src=u;return}
+    if(u){im.onerror=()=>{im.onerror=null;im.src=ph(im.dataset.ph2||'Image set · shows in sent email',w,h)};im.src=u;return}
+    im.onerror=null;im.src=ph(im.dataset.ph||'Click to set image',w,h);
+  });
+}
+function applyVars(){
+  for(const k in vars)root.style.setProperty(k,vars[k]);
+  $('.wmimg')&&($('.wmimg').style.display=wmMode==='img'?'block':'none');
+  $('.wm')&&($('.wm').style.display=wmMode==='text'?'block':'none');
+}
+function buildTOC(){
+  const l=$('#tocList');if(!l)return;
+  l.innerHTML=$$('#email [data-toc]').filter(b=>!b.hasAttribute('data-hidden')).map(b=>{
+    const h=b.querySelector('h1,h2,h3'),t=(h?h.textContent:b.dataset.toc).trim();
+    return `<a href="#${b.id}">${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</a>`}).join('');
+}
+function cleanHTML(){
+  const c=email.cloneNode(true);
+  $$('[contenteditable]',c).forEach(e=>e.removeAttribute('contenteditable'));
+  $$('.sel',c).forEach(e=>e.classList.remove('sel'));
+  $$('img',c).forEach(e=>e.removeAttribute('src'));
+  return c.innerHTML;
+}
+let saveT;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{
+  buildTOC();
+  try{localStorage.setItem(KEY,JSON.stringify({html:cleanHTML(),vars,wmMode}));$('#saved').textContent='Saved in this browser '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}catch(e){$('#saved').textContent=''}
+},400)}
+function snap(){undoStack.push(cleanHTML());if(undoStack.length>40)undoStack.shift()}
+function setEditable(){
+  $$('#email [contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+  if(!editing)return;
+  $$('#email h1,#email h2,#email h3,#email p,#email li,#email .btn,#email .dm,#email .dd,#email .wm').forEach(e=>{
+    if(!e.closest('#tocList'))e.contentEditable='true'});
+}
+function refresh(){paintImages();applyVars();buildTOC();setEditable();renderSections();renderColors();typeof renderSec==='function'&&renderSec()}
+
+/* sections list */
+function renderSections(){
+  const blks=$$('#email > .blk');
+  $('#secl').innerHTML=blks.map((b,i)=>`<li><input type="checkbox" id="sv${i}" ${b.hasAttribute('data-hidden')?'':'checked'} data-i="${i}" style="width:20px;height:20px"><span><label for="sv${i}">${b.dataset.name||'Section'}</label></span><button data-m="-1" data-i="${i}" aria-label="Move up">↑</button><button data-m="1" data-i="${i}" aria-label="Move down">↓</button></li>`).join('');
+}
+$('#secl').addEventListener('change',e=>{const b=$$('#email > .blk')[e.target.dataset.i];if(!b)return;snap();e.target.checked?b.removeAttribute('data-hidden'):b.setAttribute('data-hidden','');buildTOC();save()});
+$('#secl').addEventListener('click',e=>{const m=+e.target.dataset.m;if(!m)return;const bl=$$('#email > .blk'),b=bl[e.target.dataset.i],t=bl[+e.target.dataset.i+m];if(!b||!t)return;snap();m<0?t.before(b):t.after(b);renderSections();buildTOC();save()});
+
+/* colors */
+function renderColors(){
+  $('#colors').innerHTML=COLS.map(([v,n])=>`<div class="row"><label for="c${v}">${n}</label><input type="color" id="c${v}" data-v="${v}" value="${toHex(vars[v])}"></div>`).join('');
+  $('#fs').value=vars['--fs'];$('#ff').value=vars['--ff'];$('#wmMode').value=wmMode;
+}
+function toHex(c){c=(c||'').trim();if(/^#[0-9a-f]{6}$/i.test(c))return c;if(/^#[0-9a-f]{3}$/i.test(c))return '#'+[...c.slice(1)].map(x=>x+x).join('');const m=c.match(/\d+/g);return m?'#'+m.slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join(''):'#000000'}
+$('#colors').addEventListener('input',e=>{const v=e.target.dataset.v;if(!v)return;vars[v]=e.target.value;applyVars();save()});
+$('#fs').addEventListener('change',e=>{vars['--fs']=e.target.value;applyVars();renderSec();save()});
+$('#ff').addEventListener('change',e=>{vars['--ff']=e.target.value;applyVars();save()});
+$('#wmMode').addEventListener('change',e=>{wmMode=e.target.value;applyVars();save()});
+
+/* per-section text size */
+let curBlk=null;
+const baseSize=()=>parseFloat(vars['--fs'])||16;
+const secSize=blk=>parseFloat(blk.style.getPropertyValue('--fs'))||baseSize();
+function setSecSize(blk,px){px=Math.max(11,Math.min(26,Math.round(px)));if(px===baseSize())blk.style.removeProperty('--fs');else blk.style.setProperty('--fs',px+'px');if(!blk.getAttribute('style'))blk.removeAttribute('style')}
+function renderSec(){
+  const box=$('#secbox');
+  if(!curBlk||!email.contains(curBlk)){curBlk=null;box.innerHTML='<span class="hint">Click into any section of the email to change its text size.</span>';return}
+  const v=secSize(curBlk),own=curBlk.style.getPropertyValue('--fs');
+  box.innerHTML=`<b>${esc(curBlk.dataset.name||'Section')}</b>
+  <label for="ss" style="display:flex;justify-content:space-between;margin-top:8px"><span>Text size</span><span id="ssv">${v}px${own?'':' (email default)'}</span></label>
+  <input type="range" id="ss" min="11" max="26" step="1" value="${v}" style="width:100%;height:32px">
+  <p class="hint" style="margin:2px 0 8px">Headings, buttons and small print in this section scale with it.</p>
+  <div class="acts"><button id="ssd">−</button><button id="ssu">+</button><button id="ssr" ${own?'':'disabled'}>Match email default</button></div>`;
+  let snapped=false;
+  $('#ss').addEventListener('input',e=>{if(!snapped){snap();snapped=true}setSecSize(curBlk,+e.target.value);$('#ssv').textContent=e.target.value+'px';save()});
+  $('#ss').addEventListener('change',renderSec);$('#ss').addEventListener('input',()=>renderTxt());
+  $('#ssd').addEventListener('click',()=>{snap();setSecSize(curBlk,secSize(curBlk)-1);renderSec();save()});
+  $('#ssu').addEventListener('click',()=>{snap();setSecSize(curBlk,secSize(curBlk)+1);renderSec();save()});
+  $('#ssr').addEventListener('click',()=>{snap();setSecSize(curBlk,baseSize());renderSec();save()});
+  renderTxt();
+}
+/* per-text-box size */
+let curTxt=null;
+const txtName=el=>el.classList.contains('btn')?'Button':el.matches('.dm,.dd')?'Date badge':({H1:'Heading',H2:'Heading',H3:'Subheading',P:'Paragraph',LI:'List item'})[el.tagName]||'Text';
+const txtSize=el=>Math.round(parseFloat(getComputedStyle(el).fontSize));
+function setTxtSize(el,px){px=Math.max(9,Math.min(48,Math.round(px)));el.style.fontSize=px+'px'}
+function renderTxt(){
+  const box=$('#txtbox');if(!box)return;
+  if(!curTxt||!email.contains(curTxt)||!curBlk||!curBlk.contains(curTxt)){curTxt=null;box.innerHTML='<span class="hint">Click into a paragraph, heading, list item or button to size it on its own.</span>';return}
+  const v=txtSize(curTxt),own=!!curTxt.style.fontSize,preview=curTxt.textContent.trim().slice(0,48);
+  box.innerHTML=`<b>${txtName(curTxt)}</b> <span class="hint">“${esc(preview)}${curTxt.textContent.trim().length>48?'…':''}”</span>
+  <label for="ts" style="display:flex;justify-content:space-between;margin-top:8px"><span>Text size</span><span id="tsv">${v}px${own?'':' (follows section)'}</span></label>
+  <input type="range" id="ts" min="9" max="48" step="1" value="${v}" style="width:100%;height:32px">
+  <p class="hint" style="margin:2px 0 8px">A text box with its own size keeps it when the section size changes.</p>
+  <div class="acts"><button id="tsd">−</button><button id="tsu">+</button><button id="tsr" ${own?'':'disabled'}>Follow section size</button></div>`;
+  let snapped=false;
+  $('#ts').addEventListener('input',e=>{if(!snapped){snap();snapped=true}setTxtSize(curTxt,+e.target.value);$('#tsv').textContent=e.target.value+'px';save()});
+  $('#ts').addEventListener('change',renderTxt);
+  $('#tsd').addEventListener('click',()=>{snap();setTxtSize(curTxt,txtSize(curTxt)-1);renderTxt();save()});
+  $('#tsu').addEventListener('click',()=>{snap();setTxtSize(curTxt,txtSize(curTxt)+1);renderTxt();save()});
+  $('#tsr').addEventListener('click',()=>{snap();curTxt.style.removeProperty('font-size');if(!curTxt.getAttribute('style'))curTxt.removeAttribute('style');renderTxt();save()});
+}
+function pickSec(el){if(!editing||!el||!el.closest)return;const blk=el.closest('#email > .blk');const tx=el.closest('[contenteditable]');
+  if(blk&&blk!==curBlk){curBlk=blk;curTxt=tx;renderSec();return}
+  if(tx&&tx!==curTxt){curTxt=tx;renderTxt()}}
+email.addEventListener('focusin',e=>pickSec(e.target));
+email.addEventListener('mousedown',e=>pickSec(e.target));
+
+/* tray toggle */
+function setTray(on){editing=on;document.body.classList.toggle('tw',on);$('#twBtn').setAttribute('aria-expanded',on);$('#twBtn').textContent=on?'Done editing':'Tweaks';
+  if(!on){select(null);$('#fbar').style.display='none';curBlk=null;curTxt=null;renderSec()}setEditable()}
+$('#twBtn').addEventListener('click',()=>setTray(!editing));
+
+/* selection: links, buttons, images */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function select(el){
+  if(sel)sel.classList.remove('sel');sel=el;const box=$('#selbox');
+  if(!el){box.innerHTML='<span class="hint">Nothing selected. Click a link, button or image in the email.</span>';return}
+  el.classList.add('sel');
+  if(el.tagName==='IMG'){
+    const pic=el.closest('.item'),la=el.closest('a');
+    box.innerHTML=`<b>Image</b>${la?`<label for="ilu">Image links to (URL)</label><input class="fld" id="ilu" value="${esc(la.getAttribute('href')||'')}" placeholder="https://">`:''}<label for="iu">Image URL (https://…)</label><input class="fld" id="iu" value="${esc(el.dataset.url&&!el.dataset.url.startsWith('data:')?el.dataset.url:'')}" placeholder="Paste the image's web address">
+    <label for="ia">Alt text (for screen readers)</label><input class="fld" id="ia" value="${esc(el.alt)}">
+    <label for="if">Or preview a file from your computer</label><input type="file" id="if" accept="image/*" class="fld">
+    <p class="hint" style="margin-top:6px">Email clients need a web address, so files are for previewing only. Upload images to your email platform and paste their URL here before sending.</p>
+    <div class="acts">${pic?'<button id="itog">'+(pic.classList.contains('noimg')?'Show':'Hide')+' image column</button>':''}<button id="iclr">Clear image</button></div>`;
+    la&&$('#ilu').addEventListener('change',e=>{snap();la.setAttribute('href',e.target.value.trim()||'#');save()});
+    $('#iu').addEventListener('change',e=>{snap();el.dataset.url=e.target.value.trim();paintImages();save()});
+    $('#ia').addEventListener('input',e=>{el.alt=e.target.value;save()});
+    $('#if').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{snap();el.dataset.url=r.result;paintImages();save()};r.readAsDataURL(f)});
+    $('#iclr').addEventListener('click',()=>{snap();delete el.dataset.url;paintImages();select(el);save()});
+    $('#itog')&&$('#itog').addEventListener('click',()=>{snap();pic.classList.toggle('noimg');select(el);save()});
+  }else{
+    box.innerHTML=`<b>${el.classList.contains('btn')?'Button':'Link'}:</b> ${esc(el.textContent.trim().slice(0,60))}
+    <label for="lu">Goes to (URL)</label><input class="fld" id="lu" value="${esc(el.getAttribute('href')||'')}" placeholder="https://">
+    <p class="hint" style="margin-top:6px">Edit the wording directly in the email.</p>
+    <div class="acts"><button id="lbtn">${el.classList.contains('btn')?'Make plain link':'Make button'}</button>${el.classList.contains('btn')?'':'<button id="lrm">Remove link, keep text</button>'}</div>`;
+    $('#lu').addEventListener('change',e=>{snap();el.setAttribute('href',e.target.value.trim()||'#');save()});
+    $('#lbtn').addEventListener('click',()=>{snap();el.classList.toggle('btn');setEditable();select(el);save()});
+    $('#lrm')&&$('#lrm').addEventListener('click',()=>{snap();el.replaceWith(document.createTextNode(el.textContent));select(null);save()});
+  }
+}
+email.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(a&&a.closest('#tocList')&&!editing)return;
+  if(!editing)return;
+  if(e.target.tagName==='IMG'){e.preventDefault();select(e.target);return}
+  if(a){e.preventDefault();if(!a.closest('#tocList'))select(a);return}
+});
+email.addEventListener('input',save);
+email.addEventListener('focusin',e=>{if(editing&&e.target.isContentEditable&&!e.target.dataset.snapped){snap();e.target.dataset.snapped=1;setTimeout(()=>delete e.target.dataset.snapped,8000)}});
+email.addEventListener('paste',e=>{if(!editing)return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
+email.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.btn,.dm,.dd,h1,h2,h3')){e.preventDefault()}});
+
+/* hover toolbar for sections and items */
+const fbar=$('#fbar');
+email.addEventListener('mouseover',e=>{
+  if(!editing)return;const t=e.target.closest('.item,.item-d,#email > .blk');if(!t||t===hoverEl)return;hoverEl=t;
+  const r=t.getBoundingClientRect();fbar.style.display='flex';
+  fbar.style.top=(r.top+scrollY+4)+'px';fbar.style.left=(r.right+scrollX-fbar.offsetWidth-4)+'px';
+  $('#fbName').textContent=t.classList.contains('blk')?(t.dataset.name||'Section'):'Item';
+});
+fbar.addEventListener('click',e=>{
+  const a=e.target.dataset.a,t=hoverEl;if(!a||!t)return;snap();
+  if(a==='smaller'||a==='bigger'){const blk=t.closest('#email > .blk');if(blk){setSecSize(blk,secSize(blk)+(a==='bigger'?1:-1));curBlk=blk;renderSec()}save();return}
+  if(a==='up'&&t.previousElementSibling)t.previousElementSibling.before(t);
+  if(a==='down'&&t.nextElementSibling)t.nextElementSibling.after(t);
+  if(a==='dup'){const c=t.cloneNode(true);if(c.id)c.id=c.id+'-'+Date.now().toString(36);if(c.dataset.name)c.dataset.name+=' (copy)';t.after(c)}
+  if(a==='del'){t.remove();fbar.style.display='none';hoverEl=null;select(null)}
+  paintImages();setEditable();renderSections();buildTOC();save();
+  if(hoverEl){const r=hoverEl.getBoundingClientRect();fbar.style.top=(r.top+scrollY+4)+'px'}
+});
+
+/* undo / reset */
+$('#undo').addEventListener('click',()=>{const h=undoStack.pop();if(h==null)return;email.innerHTML=h;select(null);refresh();save()});
+function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('on');const f=$('#mbox button,#mbox textarea');f&&f.focus()}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.dataset.close!=null)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$('#rst').addEventListener('click',()=>modal(`<h2 id="mTitle" style="margin-top:0">Reset to the starting template?</h2><p>This replaces all your text, sections and colors with the original sample. You can still use Undo for text and layout afterwards.</p><div class="acts"><button class="pri" id="doRst">Reset</button><button data-close>Cancel</button></div>`)||$('#doRst').addEventListener('click',()=>{snap();email.innerHTML=DEFAULT_HTML;vars={...DEF_VARS};wmMode='img';select(null);refresh();save();closeModal()}));
+
+/* export: inline computed styles so the email survives Outlook/Gmail */
+const PROPS=['color','background-color','font-family','font-size','font-weight','font-style','line-height','text-align','text-decoration','text-transform','padding-top','padding-right','padding-bottom','padding-left','margin-top','margin-bottom','border-top','border-right','border-bottom','border-left','display'];
+function exportHTML(){
+  const was=editing;if(was){select(null);editing=false;setEditable();document.body.classList.remove('tw')}
+  const c=email.cloneNode(true),src=[email,...$$('*',email)],dst=[c,...$$('*',c)];
+  src.forEach((s,i)=>{const d=dst[i];if(!d)return;const cs=getComputedStyle(s);
+    if(cs.display==='none'){d.setAttribute('data-drop','');return}
+    let st=PROPS.map(p=>{let v=cs.getPropertyValue(p);if(p.startsWith('border')&&/^0px|none/.test(v))return '';if(p==='display'&&!/^(block|inline-block)$/.test(v))return '';if((p==='background-color')&&v==='rgba(0, 0, 0, 0)')return '';return p+':'+v}).filter(Boolean).join(';');
+    if(d.tagName==='IMG'){const u=d.dataset.url||'';d.removeAttribute('src');if(u)d.setAttribute('src',u);else d.setAttribute('data-drop','');d.setAttribute('width',d.classList.contains('wmimg')?'270':d.classList.contains('deptlogo')?'318':'600');st+=';width:'+(d.classList.contains('wmimg')?'270px':d.classList.contains('deptlogo')?'318px':'100%')+';height:auto;max-width:100%;border:0'}
+    d.setAttribute('style',st);});
+  $$('[data-drop]',c).forEach(e=>e.remove());
+  $$('.item',c).forEach(it=>{const pic=it.querySelector('.pic'),body=pic?pic.nextElementSibling:it.firstElementChild;const tb=document.createElement('table');tb.setAttribute('role','presentation');tb.setAttribute('width','100%');tb.setAttribute('cellpadding','0');tb.setAttribute('cellspacing','0');
+    tb.innerHTML='<tr></tr>';const tr=tb.rows[0];if(pic){const a=document.createElement('td');a.width='30%';a.valign='top';a.style.cssText='width:30%;padding-right:15px;vertical-align:top';a.append(...pic.childNodes);tr.append(a)}
+    const b=document.createElement('td');b.style.verticalAlign='top';if(body)b.append(...body.childNodes);tr.append(b);it.innerHTML='';it.append(tb);it.style.display='block'});
+  $$('.drow',c).forEach(it=>{const [bd,ul]=it.children;const tb=document.createElement('table');tb.setAttribute('role','presentation');tb.setAttribute('width','100%');tb.innerHTML='<tr><td width="15%" valign="top" style="width:15%;vertical-align:top;padding-right:15px"></td><td valign="top" style="vertical-align:top"></td></tr>';tb.rows[0].cells[0].append(bd);ul&&tb.rows[0].cells[1].append(ul);it.innerHTML='';it.append(tb);it.style.display='block'});
+  $$('*',c).forEach(e=>{e.removeAttribute('contenteditable');e.removeAttribute('class');['data-name','data-toc','data-ph','data-w','data-h','data-url','data-hidden'].forEach(a=>e.removeAttribute(a))});
+  if(was){editing=true;setEditable();document.body.classList.add('tw')}
+  const inner=c.innerHTML;
+  return {frag:`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px"><tr><td style="font-family:${vars['--ff'].replace(/"/g,"'")};font-size:${vars['--fs']};line-height:1.5;color:${vars['--txt']}">${inner}</td></tr></table></td></tr></table>`};
+}
+$('#exp').addEventListener('click',()=>{
+  const {frag}=exportHTML();
+  const doc=`<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc($('#email h1')?.textContent||'Alumni Update')}</title></head><body style="margin:0;background:#ffffff">${frag}</body></html>`;
+  const hasData=/src="data:/.test(frag);
+  modal(`<h2 id="mTitle" style="margin-top:0">Export email</h2><p class="hint">Styles are written inline so the email holds together in Outlook and Gmail. Hidden sections are left out.</p>${hasData?'<p style="color:#8B0015;font-size:14px"><b>Heads up:</b> some images are local file previews. Most email clients block these; replace them with web URLs before sending.</p>':''}
+  <div class="acts" style="margin-bottom:10px"><button class="pri" id="cpH">Copy HTML code</button><button id="cpR">Copy as formatted email</button><button data-close>Close</button></div>
+  <p class="hint" id="cpMsg">"Copy HTML code" is for an email platform's HTML editor. "Copy as formatted email" pastes straight into a new Outlook or Gmail message.</p>
+  <textarea id="cpT" readonly>${esc(doc)}</textarea>`);
+  $('#cpH').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc);$('#cpMsg').textContent='HTML code copied.'}catch(e){const t=$('#cpT');t.focus();t.select();try{document.execCommand('copy');$('#cpMsg').textContent='HTML code copied.'}catch(_){$('#cpMsg').textContent='Copy was blocked here. The code is selected below; press Ctrl+C (Cmd+C).'}}});
+  $('#cpR').addEventListener('click',async()=>{
+    try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([frag],{type:'text/html'}),'text/plain':new Blob([email.innerText],{type:'text/plain'})})]);$('#cpMsg').textContent='Formatted email copied. Paste it into a new message.';return}catch(e){}
+    const d=document.createElement('div');d.style.cssText='position:fixed;left:-9999px;top:0';d.innerHTML=frag;document.body.append(d);
+    const r=document.createRange();r.selectNodeContents(d);const s=getSelection();s.removeAllRanges();s.addRange(r);
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}s.removeAllRanges();d.remove();
+    $('#cpMsg').textContent=ok?'Formatted email copied. Paste it into a new message.':'Copy was blocked here. Use "Copy HTML code" instead.';
+  });
+});
+
+/* restore */
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.html){email.innerHTML=s.html;vars={...DEF_VARS,...s.vars};wmMode=s.wmMode||'img'}}catch(e){}
+/* bring the linked department logo into drafts saved before it existed */
+{const m=email.querySelector('.mast');if(m&&!email.querySelector('.deptlogo')){const t=document.createElement('div');t.innerHTML=DEFAULT_HTML;const lk=t.querySelector('.deptlink');const u=m.querySelector('.unit');if(lk)m.prepend(lk);if(u&&/College of Medicine – Tucson · Department of Physiology/.test(u.textContent))u.remove()}}
+refresh();
+addEventListener('resize',()=>{fbar.style.display='none';hoverEl=null});
+}
+</script>
+</body>
+</html>
